@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b32">
+<title>Online Admission Registration | Christ Public PU College</title>
+<style>
+:root{--green:#173b32;--green2:#245747;--gold:#c9a45c;--ink:#202923;--muted:#68756e;--line:#dce5df;--paper:#fff;--bg:#f3f6f3;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.topbar{height:7px;background:linear-gradient(90deg,var(--green),var(--gold),var(--green))}
+.wrap{width:min(100% - 32px,1000px);margin:34px auto 60px}
+.hero{background:var(--green);color:#fff;border-radius:18px 18px 0 0;padding:30px 34px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-150px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}
+.college-logo{width:185px;height:82px;object-fit:contain;background:#fff;border:2px solid var(--gold);border-radius:12px;padding:7px 9px;flex:none}
+.college{position:relative;z-index:1}.college h1{font-family:Georgia,serif;font-size:clamp(21px,4vw,30px);letter-spacing:1.2px;margin:0 0 3px}.college p{margin:0;color:#dbe7df;font-size:13px;letter-spacing:1.5px}.college .year{margin-top:10px;color:#f4d99e;font-size:12px;font-weight:700;letter-spacing:1.8px}
+.content{background:var(--paper);padding:32px 34px 36px;border-radius:0 0 18px 18px;box-shadow:0 14px 40px #193b2b12}
+.intro{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:25px}.intro h2{margin:0;color:var(--green);font-size:23px}.intro p{margin:6px 0 0;color:var(--muted);font-size:14px}.tag{white-space:nowrap;border:1px solid #e8d8b6;color:#87672f;background:#fbf7ee;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.7px}
+.notice{padding:14px 16px;border:1px solid #eadcbf;background:#fcf8ef;border-radius:10px;color:#6f592d;font-size:13px;margin-bottom:28px}.notice strong{color:#4d3c1d}
+.section{border:1px solid var(--line);border-radius:13px;margin:22px 0;overflow:hidden}.section-head{background:#f7faf7;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.num{width:27px;height:27px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}.section-head h3{margin:0;color:var(--green);font-size:15px;letter-spacing:.2px}.section-body{padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px}
+.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:700;color:#35453c;margin-bottom:7px}label .req{color:var(--danger)}input,select,textarea{width:100%;min-height:45px;border:1px solid #d7e0d9;border-radius:8px;background:#fff;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #24574714}input::placeholder,textarea::placeholder{color:#9aa69e}.hint{font-size:11px;color:#7c8981;margin-top:5px}.radio-row{display:flex;gap:18px;align-items:center;min-height:45px}.radio-row label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;font-size:14px}.radio-row input{width:16px;min-height:16px;accent-color:var(--green)}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:26px 0 20px}.submit{border:0;border-radius:9px;background:var(--green);color:#fff;padding:14px 24px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px #173b3226;transition:.2s}.submit:hover{background:var(--green2);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait}.required-note{font-size:12px;color:var(--muted)}
+.terms{border-top:1px solid var(--line);padding-top:18px;color:#6d7971;font-size:12px}.terms strong{color:#45534a}.terms ol{padding-left:18px;margin:8px 0 0}.terms li{margin:5px 0}.success{display:none;padding:14px 16px;border:1px solid #b7d8c1;background:#f0faf2;color:#205c32;border-radius:9px;margin-top:16px;font-size:14px}.error{display:none;color:var(--danger);font-size:12px;margin-top:5px}.invalid{border-color:var(--danger)!important}
+footer{text-align:center;color:#87928b;font-size:11px;margin-top:18px}
+@media(max-width:650px){.wrap{width:min(100% - 20px,1000px);margin:15px auto 35px}.hero{padding:23px 20px;gap:13px}.college-logo{width:112px;height:58px;padding:5px}.college p{font-size:10px}.college .year{font-size:10px}.content{padding:23px 15px}.intro{display:block}.tag{display:inline-block;margin-top:12px}.section-body{grid-template-columns:1fr;padding:16px;gap:14px}.field.full{grid-column:auto}.actions{align-items:stretch;flex-direction:column-reverse}.submit{width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<main class="wrap">
+<header class="hero">
+  <img class="college-logo" src="Christ Public PU College logo.jpeg" alt="Christ Public PU College logo">
+  <div class="college"><h1>CHRIST PUBLIC PU COLLEGE</h1><p>PUC EDUCATION</p><div class="year">ONLINE REGISTRATION FORM · 2027–2028</div></div>
+</header>
+<div class="content">
+  <div class="intro"><div><h2>Pre-Enquiry Admission Form</h2><p>Please complete the details below to submit your admission enquiry.</p></div><span class="tag">ACADEMIC YEAR 2027–28</span></div>
+  <div class="notice"><strong>Important note:</strong> Student name, father's name, mother's name and the student's date of birth must exactly match the details on the Aadhaar Card. Please check all information before submitting.</div>
+
+  <form id="admissionForm" novalidate>
+    <section class="section">
+      <div class="section-head"><span class="num">01</span><h3>Student Details</h3></div>
+      <div class="section-body">
+        <div class="field full"><label for="studentName">Name of the Student <span class="req">*</span></label><input id="studentName" name="studentName" autocomplete="name" placeholder="Enter student's full name" required></div>
+        <div class="field"><label>Gender <span class="req">*</span></label><div class="radio-row"><label><input type="radio" name="gender" value="Male" required> Male</label><label><input type="radio" name="gender" value="Female"> Female</label></div></div>
+        <div class="field"><label for="dob">Date of Birth <span class="req">*</span></label><input id="dob" name="dob" type="date" required></div>
+        <div class="field"><label for="email">Email ID</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+        <div class="field"><label for="siblings">Siblings studying in this PU college? <span class="req">*</span></label><select id="siblings" name="siblings" required><option value="">Select an option</option><option>Yes</option><option>No</option></select></div>
+        <div class="field"><label for="classSeeking">Class to which admission is sought <span class="req">*</span></label><select id="classSeeking" name="classSeeking" required><option value="">Select class</option><option>Pre-KG</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+        <div class="field"><label for="transport">Willing to avail college transport? <span class="req">*</span></label><select id="transport" name="transport" required><option value="">Select an option</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+        <div class="field"><label for="motherTongue">Mother Tongue</label><input id="motherTongue" name="motherTongue" placeholder="Enter mother tongue"></div>
+        <div class="field"><label for="aadhaar">Aadhaar Number</label><input id="aadhaar" name="aadhaar" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12-digit Aadhaar number"><div class="hint">Enter digits only. Avoid sharing this form over unsecured channels.</div></div>
+        <div class="field"><label for="sats">SATS No.</label><input id="sats" name="sats" placeholder="Enter SATS number"></div>
+        <div class="field"><label for="pen">PEN No.</label><input id="pen" name="pen" placeholder="Enter PEN number"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">02</span><h3>Father's Details</h3></div>
+      <div class="section-body">
+        <div class="field"><label for="fatherName">Name <span class="req">*</span></label><input id="fatherName" name="fatherName" placeholder="Father's full name" required></div>
+        <div class="field"><label for="fatherEducation">Education Qualification</label><input id="fatherEducation" name="fatherEducation" placeholder="Highest qualification"></div>
+        <div class="field"><label for="fatherProfession">Profession &amp; Designation</label><input id="fatherProfession" name="fatherProfession" placeholder="Profession / designation"></div>
+        <div class="field"><label for="fatherMobile">Mobile No. <span class="req">*</span></label><input id="fatherMobile" name="fatherMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required></div>
+        <div class="field"><label for="fatherIncome">Annual Income</label><input id="fatherIncome" name="fatherIncome" placeholder="e.g. 500000"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">03</span><h3>Mother's Details</h3></div>
+      <div class="section-body">
+        <div class="field"><label for="motherName">Name <span class="req">*</span></label><input id="motherName" name="motherName" placeholder="Mother's full name" required></div>
+        <div class="field"><label for="motherEducation">Education Qualification</label><input id="motherEducation" name="motherEducation" placeholder="Highest qualification"></div>
+        <div class="field"><label for="motherProfession">Profession &amp; Designation</label><input id="motherProfession" name="motherProfession" placeholder="Profession / designation"></div>
+        <div class="field"><label for="motherMobile">Mobile No.</label><input id="motherMobile" name="motherMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></div>
+        <div class="field"><label for="motherIncome">Annual Income</label><input id="motherIncome" name="motherIncome" placeholder="e.g. 400000"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">04</span><h3>Guardian's Details</h3></div>
+      <div class="section-body">
+        <div class="field"><label for="guardianName">Name</label><input id="guardianName" name="guardianName" placeholder="Guardian's full name"></div>
+        <div class="field"><label for="guardianEducation">Education Qualification</label><input id="guardianEducation" name="guardianEducation" placeholder="Highest qualification"></div>
+        <div class="field"><label for="guardianProfession">Profession &amp; Designation</label><input id="guardianProfession" name="guardianProfession" placeholder="Profession / designation"></div>
+        <div class="field"><label for="guardianMobile">Mobile No.</label><input id="guardianMobile" name="guardianMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></div>
+        <div class="field"><label for="guardianIncome">Annual Income</label><input id="guardianIncome" name="guardianIncome" placeholder="e.g. 300000"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">05</span><h3>Address &amp; Enquiry Details</h3></div>
+      <div class="section-body">
+        <div class="field full"><label for="address">Residential Address <span class="req">*</span></label><textarea id="address" name="address" placeholder="Enter complete residential address" required></textarea></div>
+        <div class="field full"><label for="source">How did you get to know about our institution?</label><select id="source" name="source"><option value="">Select an option</option><option>Friends / Relatives</option><option>College Website</option><option>Google Search</option><option>Social Media</option><option>Advertisement</option><option>Existing Parent</option><option>Other</option></select></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">06</span><h3>Reference Details</h3></div>
+      <div class="section-body">
+        <div class="field"><label for="referenceName">Name</label><input id="referenceName" name="referenceName" placeholder="Reference person's name"></div>
+        <div class="field"><label for="referenceMobile">Mobile No.</label><input id="referenceMobile" name="referenceMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></div>
+      </div>
+    </section>
+
+    <div class="actions"><span class="required-note"><span class="req">*</span> Required fields</span><button class="submit" id="submitBtn" type="submit">Submit Application&nbsp; →</button></div>
+    <div class="success" id="successMessage" role="status">Your form has passed browser validation. Connect the form to the college's approved backend before accepting real applications.</div>
+  </form>
+
+  <div class="terms"><strong>Please note:</strong><ol>
+    <li>This registration is no guarantee for admission. Admission will depend on the result of the interview and availability of seats.</li>
+    <li>The registration fee will not be refunded.</li>
+    <li>Students are required to bring necessary stationery such as pen, pencil and eraser (except paper).</li>
+  </ol></div>
+</div>
+<footer>Christ Public PU College · Online Registration Form 2027–2028</footer>
+</main>
+<script>
+const form = document.getElementById('admissionForm');
+const success = document.getElementById('successMessage');
+const dob = document.getElementById('dob');
+dob.max = new Date().toISOString().split('T')[0];
+
+document.querySelectorAll('input[type="tel"]').forEach(input => {
+  input.addEventListener('input', () => input.value = input.value.replace(/\D/g, '').slice(0, 10));
+});
+document.getElementById('aadhaar').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 12);
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  success.style.display = 'none';
+  form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+  if (!form.checkValidity()) {
+    const invalid = form.querySelector(':invalid');
+    form.querySelectorAll(':invalid').forEach(el => el.classList.add('invalid'));
+    invalid?.focus();
+    invalid?.scrollIntoView({behavior:'smooth',block:'center'});
+    form.reportValidity();
+    return;
+  }
+  // Front-end demo only: connect an approved college backend/API before production.
+  success.style.display = 'block';
+  success.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
