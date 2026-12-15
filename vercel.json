@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/christ-public-school-admission-form.html"
+      "destination": "/puc-admission-form/"
     }
   ]
 }
