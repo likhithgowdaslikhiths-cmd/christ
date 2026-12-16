@@ -759,61 +759,6 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
     updateProgress();
   });
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, function (character) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
-    });
-  }
-
-  function downloadEnquiryCopy() {
-    const entries = new Map();
-    const formData = new FormData(form);
-    for (const [name, rawValue] of formData.entries()) {
-      if (name === "signature" || name.startsWith("_")) continue;
-      const controlName = name.replace(/\[\]$/, "");
-      const selector = '[name="' + CSS.escape(name) + '"]';
-      const control = form.querySelector(selector) || form.querySelector('[name="' + CSS.escape(controlName) + '"]');
-      let label;
-      if (controlName === "coaching") {
-        label = "Integrated Coaching Programme";
-      } else if (control && control.type === "radio") {
-        label = control.closest("fieldset")?.querySelector("legend")?.innerText.trim() || controlName;
-      } else if (control && control.type === "checkbox") {
-        label = controlName === "declaration" ? "Declaration accepted" : control.closest("label")?.innerText.trim() || controlName;
-      } else {
-        label = control && control.id
-          ? form.querySelector('label[for="' + CSS.escape(control.id) + '"]')?.innerText.trim()
-          : "";
-        label = label || controlName.replace(/([A-Z])/g, " $1").replace(/^./, function (letter) { return letter.toUpperCase(); });
-      }
-      if (entries.has(label)) entries.set(label, entries.get(label) + ", " + rawValue);
-      else entries.set(label, rawValue);
-    }
-
-    entries.set("Declaration", document.querySelector(".declaration-copy").innerText.replace(/^"|"$/g, ""));
-    if (hasSignature) entries.set("Parent / Guardian Signature", "Digital signature included below.");
-    const rows = [...entries].map(function (entry) {
-      return "<tr><th>" + escapeHtml(entry[0]) + "</th><td>" + escapeHtml(entry[1] || "?") + "</td></tr>";
-    }).join("");
-    const signatureImage = hasSignature
-      ? '<h2>Parent / Guardian Signature</h2><img class="signature" src="' + signatureCanvas.toDataURL("image/png") + '" alt="Parent or guardian digital signature">'
-      : "";
-    const studentName = String(form.elements.namedItem("studentName").value).trim();
-    const safeName = studentName.replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "Student";
-    const documentHtml = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<title>PUC Admission Enquiry - ' + escapeHtml(studentName) + '</title><style>body{margin:0;padding:24px;background:#f3f6f9;color:#1d2938;font:14px/1.5 Arial,sans-serif}.sheet{max-width:780px;margin:auto;background:#fff;border:1px solid #dce3eb;border-radius:10px;overflow:hidden}.header{padding:22px 26px;background:#9e1b32;color:#fff}.header h1{margin:0;font-size:21px}.header p{margin:5px 0 0;color:#ffe1a0}table{width:100%;border-collapse:collapse}th,td{padding:10px 14px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;white-space:pre-wrap}th{width:38%;color:#526075}.signature{display:block;max-width:100%;height:100px;margin:0 20px 20px;border:1px solid #dce3eb}.footer{padding:16px 24px;color:#647184;font-size:12px}@media print{body{padding:0;background:#fff}.sheet{border:0}}</style></head>' +
-      '<body><main class="sheet"><header class="header"><h1>CHRIST PUBLIC PU COLLEGE</h1><p>PUC Admission Enquiry - Academic Year 2027-2028</p></header><table>' + rows + '</table>' + signatureImage + '<p class="footer">This enquiry was submitted to admissionchristpu@gmail.com. Keep this copy for your records.</p></main></body></html>';
-    const file = new Blob([documentHtml], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "PUC-Admission-Enquiry-" + safeName + ".html";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-  }
-
   function createEmailSubmission(subject) {
     const submission = new FormData();
     const coaching = [];
@@ -874,22 +819,37 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
         submission.append("Parent / Guardian Signature", signatureBlob, "parent-guardian-signature.png");
       }
 
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: submission,
-        headers: { Accept: "application/json" }
-      });
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 20000);
+      let response;
+      try {
+        response = await fetch(form.action, {
+          method: "POST",
+          body: submission,
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+      } finally {
+        window.clearTimeout(timeout);
+      }
+
+      const responseText = await response.text();
       let result;
       try {
-        result = await response.json();
+        result = JSON.parse(responseText);
       } catch {
+        if (/activate form|needs activation/i.test(responseText)) {
+          throw new Error("Please click the one-time FormSubmit activation link sent to admissionchristpu@gmail.com, then submit again.");
+        }
         throw new Error("The email service returned an unexpected response. Your information is still in the form; please try again.");
       }
       if (!response.ok || (result.success !== true && result.success !== "true")) {
+        if (/activate form|needs activation/i.test(String(result.message || ""))) {
+          throw new Error("Please click the one-time FormSubmit activation link sent to admissionchristpu@gmail.com, then submit again.");
+        }
         throw new Error(result.message || "The email service could not accept your enquiry. Your information is still in the form; please try again.");
       }
 
-      downloadEnquiryCopy();
       form.reset();
       document.getElementById("declarationDate").value = todayString;
       updateSiblingFields();
@@ -898,17 +858,19 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
       signatureInput.value = "";
       hasSignature = false;
       updateProgress();
-      showNotice("Your enquiry was accepted by the email service, and a copy was downloaded. If this is the first submission, activate FormSubmit using the confirmation email sent to admissionchristpu@gmail.com.", "success");
+      showNotice("Thank you! Your PUC admission enquiry has been submitted successfully. Our admission team will contact you shortly.", "success");
       notice.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (error) {
-      const message = error instanceof TypeError
-        ? "Unable to reach the email service. Your information is still in the form; check your connection and try again."
-        : error.message || "Your enquiry could not be submitted. Your information is still in the form; please try again.";
+      const message = error.name === "AbortError"
+        ? "Submission timed out. Your information is still in the form; please try again."
+        : error instanceof TypeError
+          ? "Unable to reach the email service. Your information is still in the form; check your connection and try again."
+          : error.message || "Your enquiry could not be submitted. Your information is still in the form; please try again.";
       showNotice(message, "error");
     } finally {
       submitButton.disabled = false;
       submitButton.classList.remove("is-loading");
-      submitButton.querySelector(".button-label").textContent = "Submit Enquiry & Download Copy";
+      submitButton.querySelector(".button-label").textContent = "Submit Enquiry";
     }
   });
 
