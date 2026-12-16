@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9e1b32">
+  <meta name="description" content="Submit an online PUC admission enquiry to Christ Public PU College for the 2027–2028 academic year.">
+
+  <title>PUC Admission Enquiry Form | Christ Public PU College</title>
+
+
+  <style>
+:root {
+  color-scheme: light;
+  --navy: #9e1b32;
+  --navy-dark: #741628;
+  --navy-soft: #f7edf0;
+  --gold: #b59a79;
+  --gold-pale: #fcf8f2;
+  --ink: #1d2938;
+  --muted: #647184;
+  --line: #dce3eb;
+  --surface: #fff;
+  --page: #f3f6f9;
+  --danger: #b42332;
+  --success: #17613c;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.55; }
+button, input, select, textarea { font: inherit; }
+button, label, input[type="radio"], input[type="checkbox"] { -webkit-tap-highlight-color: transparent; }
+.top-rule { height: 6px; background: linear-gradient(90deg, var(--navy) 0 70%, var(--gold) 70%); }
+.page-shell { width: min(100% - 36px, 1060px); margin: 38px auto 28px; }
+.brand-card {
+  display: flex; align-items: center; gap: 20px; min-height: 150px; padding: 27px 34px;
+  color: #fff; background: var(--navy); border-radius: 17px 17px 0 0; position: relative; overflow: hidden;
+}
+.brand-card::after {
+  position: absolute; content: ""; width: 270px; height: 270px; right: -80px; top: -160px;
+  border: 1px solid #ffffff25; border-radius: 50%; box-shadow: 0 0 0 28px #ffffff08, 0 0 0 58px #ffffff06;
+}
+.brand-logo {
+  position: relative; z-index: 1; flex: 0 0 96px; width: 96px; height: 106px; object-fit: contain;
+  padding: 3px; border: 1px solid var(--gold); border-radius: 7px; background: #000;
+}
+.brand-copy { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 6px; color: #cbd6e3; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+.brand-copy h1 { margin: 0; font: 700 clamp(21px, 4vw, 31px) Georgia, "Times New Roman", serif; letter-spacing: 1px; }
+.brand-powered { margin: 7px 0 0; color: #e0e7ef; font-size: 12px; letter-spacing: .4px; }
+.brand-powered strong { color: #fff; }
+.academic-year { margin: 9px 0 0; color: #f4c20d; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; }
+.form-card { padding: 34px; background: var(--surface); box-shadow: 0 16px 42px #9e1b3212; }
+.form-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+.intro-eyebrow { color: #977222; }
+.form-intro h2 { margin: 0; color: var(--navy); font-size: clamp(20px, 3vw, 25px); letter-spacing: .25px; line-height: 1.3; }
+.form-intro p:not(.eyebrow) { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+.year-badge { flex: none; padding: 7px 11px; border: 1px solid #ead9aa; border-radius: 30px; background: var(--gold-pale); color: #755815; font-size: 11px; font-weight: 700; }
+.important-note { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; padding: 15px 16px; border: 1px solid #ecd89e; border-left: 4px solid var(--gold); border-radius: 9px; background: var(--gold-pale); color: #54482a; }
+.important-note p { margin: 0; font-size: 13px; }
+.important-note strong { color: #433617; }
+.delivery-note { margin: 0 0 20px; padding: 12px 14px; border: 1px solid #e8b3b8; border-radius: 8px; background: #fff1f2; color: #70212b; font-size: 12px; }
+.delivery-note a { color: #8e172b; font-weight: 700; }
+.honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.note-icon { display: grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: var(--gold); color: #fff; font-weight: 800; font-size: 13px; }
+.progress-block { margin-bottom: 23px; }
+.progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.progress-track { height: 6px; overflow: hidden; border-radius: 10px; background: #e8edf2; }
+.progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--navy), #5277a2); transition: width .25s ease; }
+.form-section { margin: 0 0 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.section-heading { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--line); background: #f7f9fb; }
+.section-number { display: grid; flex: 0 0 31px; width: 31px; height: 31px; place-items: center; border-radius: 9px; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; }
+.section-heading h3 { margin: 0; color: var(--navy); font-size: 15px; }
+.section-heading p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 20px; padding: 20px; }
+.field { min-width: 0; margin: 0; }
+.field.full { grid-column: 1 / -1; }
+label, legend { display: block; margin-bottom: 7px; color: #29374a; font-size: 12px; font-weight: 700; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+fieldset legend { padding: 0; }
+.required { color: var(--danger); }
+.optional { color: var(--muted); font-size: 11px; font-weight: 400; }
+input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]), select, textarea {
+  width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #cfd8e2; border-radius: 7px;
+  outline: none; background: #fff; color: var(--ink); font-size: 14px; transition: border-color .15s, box-shadow .15s;
+}
+textarea { min-height: 100px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #9aa5b2; }
+input[readonly] { background: #f1f4f7 !important; color: #536174 !important; font-weight: 700; }
+input:focus, select:focus, textarea:focus { border-color: #b04a5d; box-shadow: 0 0 0 3px #9e1b3217; }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
+.field-hint { display: block; margin: -2px 0 9px; color: var(--muted); font-size: 11px; }
+.field-error { display: block; min-height: 0; margin-top: 4px; color: var(--danger); font-size: 11px; }
+.field-error:empty { display: none; }
+.choice-row { display: flex; min-height: 45px; align-items: center; gap: 12px; flex-wrap: wrap; }
+.choice { display: inline-flex; min-height: 42px; align-items: center; gap: 9px; margin: 0; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #364457; font-size: 13px; font-weight: 500; cursor: pointer; }
+.choice:has(input:checked) { border-color: #8199b3; background: #f1f5f9; }
+input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--navy); }
+.choice-wrap { gap: 8px; }
+.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.course-option { display: grid; grid-template-columns: 19px 1fr; align-items: start; gap: 3px 9px; min-height: 78px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.course-option:has(input:checked) { border-color: #7893b0; background: #f4f7fa; box-shadow: inset 0 0 0 1px #7893b0; }
+.course-option input { grid-row: span 2; margin-top: 1px; }
+.course-title { color: var(--navy); font-size: 13px; font-weight: 700; }
+.course-subjects { color: var(--muted); font-size: 11px; font-weight: 400; line-height: 1.45; }
+.coaching-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.coaching-option { min-height: 38px; }
+.option-placeholder { color: #8290a0; font-size: 12px; }
+.conditional-field { padding-top: 12px; border-top: 1px dashed var(--line); }
+.nested-grid { padding: 0; }
+.parent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px; }
+.parent-card { min-width: 0; padding: 15px; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 9px; background: #fff; }
+.parent-card legend { margin-bottom: 14px; color: var(--navy); font-size: 13px; }
+.parent-card .field + .field { margin-top: 12px; }
+.parent-card label { font-size: 11px; }
+.parent-card input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]) { min-height: 41px; font-size: 12px; }
+.declaration-box { padding: 20px; }
+.declaration-copy { margin: 0 0 16px; padding: 14px; border-left: 3px solid var(--gold); border-radius: 0 7px 7px 0; background: #fbf8f0; color: #4a4b4c; font-size: 13px; }
+.declaration-check { margin-bottom: 16px; }
+.declaration-check .choice { border: 0; padding: 0; }
+.declaration-grid { padding: 0; margin-bottom: 16px; }
+.signature-frame { height: 126px; overflow: hidden; border: 1px solid #cfd8e2; border-radius: 7px; background: #fff; touch-action: none; }
+#signatureCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.signature-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 5px; }
+.signature-tools .field-hint { margin: 0; }
+.text-button { padding: 4px 0; border: 0; background: none; color: var(--navy); font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.terms { padding: 17px 2px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.terms strong { color: #364457; }
+.terms ol { margin: 6px 0 0; padding-left: 18px; }
+.terms li + li { margin-top: 3px; }
+.submit-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+.submit-row p { margin: 0; color: var(--muted); font-size: 11px; }
+.submit-button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 15px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 13px #9e1b3224; transition: background .15s, transform .15s; }
+.submit-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--navy-dark); }
+.submit-button:disabled { opacity: .58; cursor: not-allowed; box-shadow: none; }
+.button-arrow { color: #f4c20d; font-size: 19px; line-height: 1; }
+.submit-button.is-loading .button-arrow { display: none; }
+.submit-button.is-loading::before { width: 15px; height: 15px; border: 2px solid #ffffff60; border-top-color: #fff; border-radius: 50%; content: ""; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.notice { margin: 0 0 18px; padding: 13px 15px; border: 1px solid; border-radius: 8px; font-size: 13px; }
+.notice[hidden] { display: none; }
+.notice-success { border-color: #a7d2b9; background: #edf8f1; color: var(--success); }
+.notice-error { border-color: #e8b3b8; background: #fff1f2; color: #8c1d28; }
+.site-footer { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 18px 8px 0; color: var(--muted); font-size: 11px; text-align: center; }
+.site-footer strong { color: var(--navy); letter-spacing: .7px; }
+@media (max-width: 800px) {
+  .page-shell { width: min(100% - 28px, 700px); margin-top: 22px; }
+  .form-card { padding: 25px; }
+  .parent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parent-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .page-shell { width: calc(100% - 18px); margin: 10px auto 22px; }
+  .brand-card { min-height: 126px; gap: 13px; padding: 20px 16px; border-radius: 13px 13px 0 0; }
+  .brand-logo { flex-basis: 61px; width: 61px; height: 72px; }
+  .brand-copy h1 { font-size: clamp(17px, 5vw, 22px); letter-spacing: .5px; }
+  .brand-powered { font-size: 10px; }
+  .academic-year { font-size: 9px; letter-spacing: 1.1px; }
+  .eyebrow { font-size: 9px; letter-spacing: 1.2px; }
+  .form-card { padding: 21px 14px 18px; }
+  .form-intro { display: block; }
+  .year-badge { display: inline-block; margin-top: 11px; }
+  .important-note { padding: 12px; }
+  .important-note p { font-size: 12px; }
+  .section-heading { padding: 12px; }
+  .section-heading h3 { font-size: 13px; }
+  .section-heading p { font-size: 10px; }
+  .field-grid, .parent-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 15px 12px; }
+  .field.full, .parent-card:last-child { grid-column: auto; }
+  .parent-grid { gap: 12px; }
+  .parent-card { padding: 14px; }
+  .course-grid { grid-template-columns: 1fr; }
+  .declaration-box { padding: 15px 12px; }
+  .declaration-grid { padding: 0; }
+  .submit-row { position: sticky; bottom: 0; z-index: 4; flex-direction: column-reverse; align-items: stretch; margin: 18px -14px -18px; padding: 12px 14px 14px; border-top: 1px solid var(--line); background: #ffffffed; backdrop-filter: blur(8px); }
+  .submit-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="brand-card">
+      <img class="brand-logo" src="Christ Public PU College logo.jpeg" alt="Christ Public PU College logo">
+      <div class="brand-copy">
+        <p class="eyebrow">Knowledge Plant Academy presents</p>
+        <h1>CHRIST PUBLIC PU COLLEGE</h1>
+        <p class="brand-powered">Powered by <strong>KNOWLEDGE PLANT ACADEMY</strong></p>
+        <p class="academic-year">ACADEMIC YEAR 2027–2028</p>
+      </div>
+    </header>
+
+    <div class="form-card">
+      <div class="form-intro">
+        <div>
+          <p class="eyebrow intro-eyebrow">Admissions 2027–2028</p>
+          <h2>PUC ADMISSION ENQUIRY FORM</h2>
+          <p>Share your details and our admission team will be in touch.</p>
+        </div>
+        <span class="year-badge">2027–2028</span>
+      </div>
+
+      <aside class="important-note" aria-label="Important Aadhaar information">
+        <span class="note-icon" aria-hidden="true">!</span>
+        <p><strong>IMPORTANT NOTE:</strong> The Student Name, Father Name, and Mother Name, as well as the student's Date of Birth, must exactly match the details mentioned on the Aadhaar Card. Please ensure that all information is entered correctly in the registration form.</p>
+      </aside>
+
+      <aside class="delivery-note" role="note">
+        Enquiries are sent to <a href="mailto:admissionchristpu@gmail.com">admissionchristpu@gmail.com</a> using FormSubmit. FormSubmit is a third-party service and may retain submissions for up to 30 days. The admissions mailbox must be activated with FormSubmit before first-time delivery.
+      </aside>
+
+      <div class="progress-block" aria-label="Form completion">
+        <div class="progress-label"><span>Form completion</span><span id="progressText">0%</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Form completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <span id="progressFill"></span>
+        </div>
+      </div>
+
+      <div id="formNotice" class="notice" role="status" aria-live="polite" hidden></div>
+      <form id="admissionForm" action="https://formsubmit.co/ajax/admissionchristpu@gmail.com" method="post" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_template" value="table">
+        <div class="honeypot" aria-hidden="true">
+          <label for="emailWebsite">Leave this field empty</label>
+          <input id="emailWebsite" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+
+                <section class="form-section" aria-labelledby="studentHeading">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <div><h3 id="studentHeading">Student &amp; PUC Course Details</h3><p>Tell us about the student and preferred course.</p></div>
+          </div>
+          <div class="field-grid">
+            <div class="field full" data-progress>
+              <label for="studentName">Name of the Student <span class="required">*</span></label>
+              <input id="studentName" name="studentName" type="text" autocomplete="name" maxlength="120" placeholder="Enter student's full name" required aria-describedby="error-studentName">
+              <span class="field-error" id="error-studentName"></span>
+            </div>
+            <fieldset class="field" data-progress>
+              <legend>Gender <span class="required">*</span></legend>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="gender" value="Male" required><span>Male</span></label>
+                <label class="choice"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+              </div>
+              <span class="field-error" id="error-gender"></span>
+            </fieldset>
+            <div class="field" data-progress>
+              <label for="dob">Date of Birth <span class="required">*</span></label>
+              <input id="dob" name="dob" type="date" required aria-describedby="error-dob">
+              <span class="field-error" id="error-dob"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email ID</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" aria-describedby="error-email">
+              <span class="field-error" id="error-email"></span>
+            </div>
+            <div class="field">
+              <label for="classSeeking">Class to which admission is sought</label>
+              <input id="classSeeking" name="classSeeking" value="PUC" readonly>
+            </div>
+
+            <fieldset class="field full" data-progress>
+              <legend>Preferred Stream &amp; Course <span class="required">*</span></legend>
+              <p class="field-hint">Choose one course. The subjects shown are included in that course.</p>
+              <div class="course-grid">
+                <label class="course-option">
+                  <input type="radio" name="stream" value="Science – PCMB" required>
+                  <span class="course-title">Science – PCMB</span>
+                  <span class="course-subjects">Physics · Chemistry · Mathematics · Biology</span>
+                </label>
+                <label class="course-option">
+                  <input type="radio" name="stream" value="Science – PCMC">
+                  <span class="course-title">Science – PCMC</span>
+                  <span class="course-subjects">Physics · Chemistry · Mathematics · Computer Science</span>
+                </label>
+                <label class="course-option">
+                  <input type="radio" name="stream" value="Commerce – CEBA">
+                  <span class="course-title">Commerce – CEBA</span>
+                  <span class="course-subjects">Computer Science · Economics · Business Studies · Accountancy</span>
+                </label>
+                <label class="course-option">
+                  <input type="radio" name="stream" value="Commerce – SEBA">
+                  <span class="course-title">Commerce – SEBA</span>
+                  <span class="course-subjects"> Statistics · Economics · Business Studies · Accountancy</span>
+                </label>
+              </div>
+              <span class="field-error" id="error-stream"></span>
+            </fieldset>
+
+            <fieldset class="field full">
+              <legend>Integrated Coaching Programme</legend>
+              <p class="field-hint" id="coachingHint">Choose a stream above to see the relevant coaching options. Selection is optional.</p>
+              <div class="coaching-options" id="coachingOptions" aria-live="polite">
+                <span class="option-placeholder">Select a course to view coaching options.</span>
+              </div>
+              <span class="field-error" id="error-coaching"></span>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Siblings studying in this college? <span class="required">*</span></legend>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="siblings" value="Yes" required><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="siblings" value="No"><span>No</span></label>
+              </div>
+              <span class="field-error" id="error-siblings"></span>
+            </fieldset>
+            <div class="field">
+              <label for="transport">Willing to avail college transport? <span class="required">*</span></label>
+              <select id="transport" name="transport" required aria-describedby="error-transport">
+                <option value="">Select an option</option><option>Yes</option><option>No</option>
+              </select>
+              <span class="field-error" id="error-transport"></span>
+            </div>
+            <div class="field conditional-field full" id="siblingDetails" hidden>
+              <div class="field-grid nested-grid">
+                <div class="field">
+                  <label for="siblingName">Sibling Name <span class="required">*</span></label>
+                  <input id="siblingName" name="siblingName" maxlength="120" placeholder="Enter sibling's name" disabled aria-describedby="error-siblingName">
+                  <span class="field-error" id="error-siblingName"></span>
+                </div>
+                <div class="field">
+                  <label for="siblingClass">Sibling Class <span class="required">*</span></label>
+                  <input id="siblingClass" name="siblingClass" maxlength="50" placeholder="Enter sibling's class" disabled aria-describedby="error-siblingClass">
+                  <span class="field-error" id="error-siblingClass"></span>
+                </div>
+              </div>
+            </div>
+            <fieldset class="field" data-progress>
+              <legend>Languages (Second Language) <span class="required">*</span></legend>
+              <div class="choice-row choice-wrap">
+                <label class="choice"><input type="radio" name="language" value="Kannada" required><span>Kannada</span></label>
+                <label class="choice"><input type="radio" name="language" value="Sanskrit"><span>Sanskrit</span></label>
+                <label class="choice"><input type="radio" name="language" value="Hindi"><span>Hindi</span></label>
+              </div>
+              <span class="field-error" id="error-language"></span>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="familyHeading">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div><h3 id="familyHeading">Father's, Mother's &amp; Guardian's Details</h3><p>Provide parent and guardian contact information.</p></div>
+          </div>
+          <div class="parent-grid">
+            <fieldset class="parent-card" data-progress>
+              <legend>Father's Details</legend>
+              <div class="field">
+                <label for="fatherName">Name <span class="required">*</span></label>
+                <input id="fatherName" name="fatherName" maxlength="120" placeholder="Father's full name" required aria-describedby="error-fatherName">
+                <span class="field-error" id="error-fatherName"></span>
+              </div>
+              <div class="field">
+                <label for="fatherEducation">Education Qualification</label>
+                <input id="fatherEducation" name="fatherEducation" maxlength="120" placeholder="Highest qualification">
+              </div>
+              <div class="field">
+                <label for="fatherProfession">Profession &amp; Designation</label>
+                <input id="fatherProfession" name="fatherProfession" maxlength="160" placeholder="Profession / designation">
+              </div>
+              <div class="field">
+                <label for="fatherMobile">Mobile Number <span class="required">*</span></label>
+                <input id="fatherMobile" name="fatherMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit Indian mobile number" required aria-describedby="error-fatherMobile">
+                <span class="field-error" id="error-fatherMobile"></span>
+              </div>
+              <div class="field">
+                <label for="fatherIncome">Annual Income</label>
+                <input id="fatherIncome" name="fatherIncome" maxlength="40" placeholder="e.g. 500000">
+              </div>
+            </fieldset>
+            <fieldset class="parent-card">
+              <legend>Mother's Details</legend>
+              <div class="field">
+                <label for="motherName">Name <span class="required">*</span></label>
+                <input id="motherName" name="motherName" maxlength="120" placeholder="Mother's full name" required aria-describedby="error-motherName">
+                <span class="field-error" id="error-motherName"></span>
+              </div>
+              <div class="field">
+                <label for="motherEducation">Education Qualification</label>
+                <input id="motherEducation" name="motherEducation" maxlength="120" placeholder="Highest qualification">
+              </div>
+              <div class="field">
+                <label for="motherProfession">Profession &amp; Designation</label>
+                <input id="motherProfession" name="motherProfession" maxlength="160" placeholder="Profession / designation">
+              </div>
+              <div class="field">
+                <label for="motherMobile">Mobile Number</label>
+                <input id="motherMobile" name="motherMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit Indian mobile number" aria-describedby="error-motherMobile">
+                <span class="field-error" id="error-motherMobile"></span>
+              </div>
+              <div class="field">
+                <label for="motherIncome">Annual Income</label>
+                <input id="motherIncome" name="motherIncome" maxlength="40" placeholder="e.g. 400000">
+              </div>
+            </fieldset>
+            <fieldset class="parent-card">
+              <legend>Guardian's Details</legend>
+              <div class="field">
+                <label for="guardianName">Name</label>
+                <input id="guardianName" name="guardianName" maxlength="120" placeholder="Guardian's full name">
+              </div>
+              <div class="field">
+                <label for="guardianEducation">Education Qualification</label>
+                <input id="guardianEducation" name="guardianEducation" maxlength="120" placeholder="Highest qualification">
+              </div>
+              <div class="field">
+                <label for="guardianProfession">Profession &amp; Designation</label>
+                <input id="guardianProfession" name="guardianProfession" maxlength="160" placeholder="Profession / designation">
+              </div>
+              <div class="field">
+                <label for="guardianMobile">Mobile Number</label>
+                <input id="guardianMobile" name="guardianMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit Indian mobile number" aria-describedby="error-guardianMobile">
+                <span class="field-error" id="error-guardianMobile"></span>
+              </div>
+              <div class="field">
+                <label for="guardianIncome">Annual Income</label>
+                <input id="guardianIncome" name="guardianIncome" maxlength="40" placeholder="e.g. 300000">
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="addressHeading">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <div><h3 id="addressHeading">Residential Address</h3><p>Where can we reach your family?</p></div>
+          </div>
+          <div class="field-grid">
+            <div class="field full" data-progress>
+              <label for="address">Residential Address <span class="required">*</span></label>
+              <textarea id="address" name="address" rows="4" maxlength="1000" placeholder="House / street, area, city, state and PIN code" required aria-describedby="error-address"></textarea>
+              <span class="field-error" id="error-address"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="declarationHeading">
+          <div class="section-heading">
+            <span class="section-number">04</span>
+            <div><h3 id="declarationHeading">Declaration</h3><p>Please review and confirm the information provided.</p></div>
+          </div>
+          <div class="declaration-box">
+            <p class="declaration-copy">"I hereby declare that the details furnished above are true and correct to the best of my knowledge and match the student's Aadhaar Card records."</p>
+            <div class="field declaration-check" data-progress>
+              <label class="choice">
+                <input id="declaration" name="declaration" type="checkbox" value="accepted" required aria-describedby="error-declaration">
+                <span>I accept the declaration above. <span class="required">*</span></span>
+              </label>
+              <span class="field-error" id="error-declaration"></span>
+            </div>
+            <div class="field-grid declaration-grid">
+              <div class="field" data-progress>
+                <label for="declarationDate">Date <span class="required">*</span></label>
+                <input id="declarationDate" name="declarationDate" type="date" required aria-describedby="error-declarationDate">
+                <span class="field-error" id="error-declarationDate"></span>
+              </div>
+              <div class="field" data-progress>
+                <label for="parentGuardianName">Parent / Guardian Name <span class="required">*</span></label>
+                <input id="parentGuardianName" name="parentGuardianName" maxlength="120" placeholder="Enter parent or guardian's full name" required aria-describedby="error-parentGuardianName">
+                <span class="field-error" id="error-parentGuardianName"></span>
+              </div>
+            </div>
+            <div class="field signature-field">
+              <label for="signatureCanvas">Parent / Guardian Signature <span class="optional">(optional)</span></label>
+              <div class="signature-frame">
+                <canvas id="signatureCanvas" aria-label="Optional signature pad"></canvas>
+                <input type="hidden" name="signature" id="signature">
+              </div>
+              <div class="signature-tools">
+                <span class="field-hint">Draw with a finger, stylus or mouse.</span>
+                <button type="button" class="text-button" id="clearSignature">Clear signature</button>
+              </div>
+              <span class="field-error" id="error-signature"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="terms">
+          <strong>Please note:</strong>
+          <ol>
+            <li>This registration is no guarantee for admission. Admission will depend on the result of the interview and availability of seats.</li>
+            <li>The registration fee will not be refunded.</li>
+            <li>Students are required to bring necessary stationery such as pen, pencil and eraser (except paper).</li>
+          </ol>
+        </div>
+
+        <div class="submit-row">
+          <p><span class="required">*</span> Required fields</p>
+          <button class="submit-button" id="submitButton" type="submit">
+            <span class="button-label">Submit Enquiry &amp; Download Copy</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+    <footer class="site-footer">
+      <strong>CHRIST PUBLIC PU COLLEGE</strong>
+      <span>Powered by Knowledge Plant Academy</span>
+      <span>Academic Year 2027–2028</span>
+    </footer>
+  </main>
+  <script>
+(() => {
+  "use strict";
+
+  const form = document.getElementById("admissionForm");
+  const notice = document.getElementById("formNotice");
+  const submitButton = document.getElementById("submitButton");
+
+  const progressBar = document.getElementById("progressBar");
+  const progressFill = document.getElementById("progressFill");
+  const progressText = document.getElementById("progressText");
+  const siblingDetails = document.getElementById("siblingDetails");
+  const signatureCanvas = document.getElementById("signatureCanvas");
+  const signatureInput = document.getElementById("signature");
+  const signatureContext = signatureCanvas.getContext("2d");
+
+  let drawing = false;
+  let hasSignature = false;
+
+  const coachingByStream = {
+    "Science – PCMB": ["JEE", "NEET", "KCET", "NDA"],
+    "Science – PCMC": ["JEE", "NEET", "KCET", "NDA"],
+    "Commerce – CEBA": ["CA", "CS", "CMA", "NDA"],
+    "Commerce – SEBA": ["CA", "CS", "CMA", "NDA"]
+  };
+
+  const today = new Date();
+  const todayString = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  document.getElementById("dob").max = todayString;
+  document.getElementById("declarationDate").max = todayString;
+  document.getElementById("declarationDate").value = todayString;
+
+  function showNotice(message, type) {
+    notice.textContent = message;
+    notice.className = `notice notice-${type}`;
+    notice.hidden = false;
+  }
+
+  function clearNotice() {
+    notice.hidden = true;
+    notice.textContent = "";
+    notice.className = "notice";
+  }
+
+  function errorElement(name) {
+    return document.getElementById(`error-${name}`);
+  }
+
+  function clearFieldError(name) {
+    const error = errorElement(name);
+    if (error) error.textContent = "";
+    form.querySelectorAll(`[name="${CSS.escape(name)}"]`).forEach((input) => {
+      input.removeAttribute("aria-invalid");
+    });
+  }
+
+  function setFieldError(name, message) {
+    const error = errorElement(name);
+    if (error) error.textContent = message;
+    form.querySelectorAll(`[name="${CSS.escape(name)}"]`).forEach((input) => {
+      input.setAttribute("aria-invalid", "true");
+    });
+  }
+
+  function selectedValue(name) {
+    const selected = form.querySelector(`[name="${name}"]:checked`);
+    return selected ? selected.value : "";
+  }
+
+  function updateSiblingFields() {
+    const isSibling = selectedValue("siblings") === "Yes";
+    siblingDetails.hidden = !isSibling;
+    ["siblingName", "siblingClass"].forEach((id) => {
+      const input = document.getElementById(id);
+      input.disabled = !isSibling;
+      input.required = isSibling;
+      if (!isSibling) {
+        input.value = "";
+        clearFieldError(input.name);
+      }
+    });
+    updateProgress();
+  }
+
+  function updateCoachingOptions() {
+    const stream = selectedValue("stream");
+    const optionsContainer = document.getElementById("coachingOptions");
+    const options = coachingByStream[stream] || [];
+    optionsContainer.replaceChildren();
+    if (!options.length) {
+      const placeholder = document.createElement("span");
+      placeholder.className = "option-placeholder";
+      placeholder.textContent = "Select a course to view coaching options.";
+      optionsContainer.append(placeholder);
+      return;
+    }
+
+    options.forEach((value) => {
+      const label = document.createElement("label");
+      label.className = "choice coaching-option";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.name = "coaching[]";
+      input.value = value;
+      input.addEventListener("change", updateProgress);
+      const text = document.createElement("span");
+      text.textContent = value;
+      label.append(input, text);
+      optionsContainer.append(label);
+    });
+    document.getElementById("coachingHint").textContent = `Select any coaching programme(s) relevant to ${stream}. Selection is optional.`;
+  }
+
+  function isSatisfied(progressField) {
+    if (progressField.matches('input[type="checkbox"]')) return progressField.checked;
+    if (progressField.type === "radio") return Boolean(selectedValue(progressField.name));
+    if (progressField.type === "date") return Boolean(progressField.value);
+    return Boolean(progressField.value.trim());
+  }
+
+  function updateProgress() {
+    const units = [...form.querySelectorAll("[data-progress]")];
+    const completed = units.filter((unit) => {
+      const controls = [...unit.querySelectorAll("input[required], select[required], textarea[required]")]
+        .filter((control) => !control.disabled);
+      if (!controls.length) return false;
+      const radioNames = new Set(controls.filter((control) => control.type === "radio").map((control) => control.name));
+      const satisfiedRadios = [...radioNames].every((name) => Boolean(selectedValue(name)));
+      const requiredValues = controls.filter((control) => control.type !== "radio");
+      return satisfiedRadios && requiredValues.every(isSatisfied);
+    }).length;
+    const percentage = units.length ? Math.round((completed / units.length) * 100) : 0;
+    progressFill.style.width = `${percentage}%`;
+    progressText.textContent = `${percentage}%`;
+    progressBar.setAttribute("aria-valuenow", String(percentage));
+  }
+
+  function validDate(value) {
+    if (!value) return false;
+    const date = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return false;
+    const [year, month, day] = value.split("-").map(Number);
+    return date.getFullYear() === year && date.getMonth() + 1 === month && date.getDate() === day && value <= todayString;
+  }
+
+  function validateForm() {
+    form.querySelectorAll(".field-error").forEach((error) => { error.textContent = ""; });
+    form.querySelectorAll('[aria-invalid="true"]').forEach((control) => control.removeAttribute("aria-invalid"));
+    const errors = {};
+    const value = (name) => String(form.elements.namedItem(name)?.value || "").trim();
+    const add = (name, message) => { errors[name] = message; };
+
+    if (!value("studentName")) add("studentName", "Enter the student's name.");
+    if (!selectedValue("gender")) add("gender", "Select a gender.");
+    if (!validDate(value("dob"))) add("dob", "Enter a valid date of birth that is not in the future.");
+    if (value("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email"))) add("email", "Enter a valid email address.");
+    if (!selectedValue("stream")) add("stream", "Select a preferred stream and course.");
+    if (!selectedValue("siblings")) add("siblings", "Select Yes or No.");
+    if (selectedValue("siblings") === "Yes") {
+      if (!value("siblingName")) add("siblingName", "Enter the sibling's name.");
+      if (!value("siblingClass")) add("siblingClass", "Enter the sibling's class.");
+    }
+    if (!value("transport")) add("transport", "Select a transport preference.");
+    if (!selectedValue("language")) add("language", "Select a second language.");
+    ["fatherName", "motherName", "address", "parentGuardianName"].forEach((name) => {
+      if (!value(name)) add(name, "This field is required.");
+    });
+    ["fatherMobile", "motherMobile", "guardianMobile"].forEach((name) => {
+      const phone = value(name);
+      if (name === "fatherMobile" && !phone) add(name, "Enter a 10-digit Indian mobile number.");
+      else if (phone && !/^[6-9]\d{9}$/.test(phone)) add(name, "Enter a valid 10-digit Indian mobile number starting with 6–9.");
+    });
+    if (!validDate(value("declarationDate"))) add("declarationDate", "Enter a valid declaration date that is not in the future.");
+    if (!document.getElementById("declaration").checked) add("declaration", "Accept the declaration to continue.");
+
+    Object.entries(errors).forEach(([name, message]) => setFieldError(name, message));
+    if (Object.keys(errors).length) {
+      const first = form.querySelector('[aria-invalid="true"]');
+      if (first) {
+        first.focus({ preventScroll: true });
+        first.closest(".field, fieldset")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return false;
+    }
+    return true;
+  }
+
+  function resizeSignatureCanvas() {
+    const rect = signatureCanvas.getBoundingClientRect();
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    const previous = hasSignature ? signatureCanvas.toDataURL("image/png") : "";
+    signatureCanvas.width = Math.max(1, Math.round(rect.width * ratio));
+    signatureCanvas.height = Math.max(1, Math.round(rect.height * ratio));
+    signatureContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    signatureContext.lineWidth = 2.2;
+    signatureContext.lineCap = "round";
+    signatureContext.lineJoin = "round";
+    signatureContext.strokeStyle = "#9e1b32";
+    if (previous) {
+      const image = new Image();
+      image.onload = () => signatureContext.drawImage(image, 0, 0, rect.width, rect.height);
+      image.src = previous;
+    }
+  }
+
+  function canvasPoint(event) {
+    const rect = signatureCanvas.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  }
+
+  signatureCanvas.addEventListener("pointerdown", (event) => {
+    drawing = true;
+    hasSignature = true;
+    signatureCanvas.setPointerCapture(event.pointerId);
+    const point = canvasPoint(event);
+    signatureContext.beginPath();
+    signatureContext.moveTo(point.x, point.y);
+    signatureContext.lineTo(point.x + 0.01, point.y + 0.01);
+    signatureContext.stroke();
+  });
+  signatureCanvas.addEventListener("pointermove", (event) => {
+    if (!drawing) return;
+    const point = canvasPoint(event);
+    signatureContext.lineTo(point.x, point.y);
+    signatureContext.stroke();
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => {
+    signatureCanvas.addEventListener(eventName, () => { drawing = false; });
+  });
+  document.getElementById("clearSignature").addEventListener("click", () => {
+    signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+    signatureInput.value = "";
+    hasSignature = false;
+  });
+  window.addEventListener("resize", resizeSignatureCanvas);
+
+  document.querySelectorAll('input[type="tel"]').forEach((input) => {
+    input.addEventListener("input", () => {
+      input.value = input.value.replace(/\D/g, "").slice(0, 10);
+      clearFieldError(input.name);
+    });
+  });
+  form.addEventListener("input", (event) => {
+    if (event.target.name) clearFieldError(event.target.name.replace(/\[\]$/, ""));
+    clearNotice();
+    updateProgress();
+  });
+  form.addEventListener("change", (event) => {
+    if (event.target.name === "siblings") updateSiblingFields();
+    if (event.target.name === "stream") {
+      updateCoachingOptions();
+      clearFieldError("stream");
+    }
+    if (event.target.name) clearFieldError(event.target.name.replace(/\[\]$/, ""));
+    updateProgress();
+  });
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (character) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character];
+    });
+  }
+
+  function downloadEnquiryCopy() {
+    const entries = new Map();
+    const formData = new FormData(form);
+    for (const [name, rawValue] of formData.entries()) {
+      if (name === "signature" || name.startsWith("_")) continue;
+      const controlName = name.replace(/\[\]$/, "");
+      const selector = '[name="' + CSS.escape(name) + '"]';
+      const control = form.querySelector(selector) || form.querySelector('[name="' + CSS.escape(controlName) + '"]');
+      let label;
+      if (controlName === "coaching") {
+        label = "Integrated Coaching Programme";
+      } else if (control && control.type === "radio") {
+        label = control.closest("fieldset")?.querySelector("legend")?.innerText.trim() || controlName;
+      } else if (control && control.type === "checkbox") {
+        label = controlName === "declaration" ? "Declaration accepted" : control.closest("label")?.innerText.trim() || controlName;
+      } else {
+        label = control && control.id
+          ? form.querySelector('label[for="' + CSS.escape(control.id) + '"]')?.innerText.trim()
+          : "";
+        label = label || controlName.replace(/([A-Z])/g, " $1").replace(/^./, function (letter) { return letter.toUpperCase(); });
+      }
+      if (entries.has(label)) entries.set(label, entries.get(label) + ", " + rawValue);
+      else entries.set(label, rawValue);
+    }
+
+    entries.set("Declaration", document.querySelector(".declaration-copy").innerText.replace(/^"|"$/g, ""));
+    if (hasSignature) entries.set("Parent / Guardian Signature", "Digital signature included below.");
+    const rows = [...entries].map(function (entry) {
+      return "<tr><th>" + escapeHtml(entry[0]) + "</th><td>" + escapeHtml(entry[1] || "?") + "</td></tr>";
+    }).join("");
+    const signatureImage = hasSignature
+      ? '<h2>Parent / Guardian Signature</h2><img class="signature" src="' + signatureCanvas.toDataURL("image/png") + '" alt="Parent or guardian digital signature">'
+      : "";
+    const studentName = String(form.elements.namedItem("studentName").value).trim();
+    const safeName = studentName.replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "Student";
+    const documentHtml = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>PUC Admission Enquiry - ' + escapeHtml(studentName) + '</title><style>body{margin:0;padding:24px;background:#f3f6f9;color:#1d2938;font:14px/1.5 Arial,sans-serif}.sheet{max-width:780px;margin:auto;background:#fff;border:1px solid #dce3eb;border-radius:10px;overflow:hidden}.header{padding:22px 26px;background:#9e1b32;color:#fff}.header h1{margin:0;font-size:21px}.header p{margin:5px 0 0;color:#ffe1a0}table{width:100%;border-collapse:collapse}th,td{padding:10px 14px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top;white-space:pre-wrap}th{width:38%;color:#526075}.signature{display:block;max-width:100%;height:100px;margin:0 20px 20px;border:1px solid #dce3eb}.footer{padding:16px 24px;color:#647184;font-size:12px}@media print{body{padding:0;background:#fff}.sheet{border:0}}</style></head>' +
+      '<body><main class="sheet"><header class="header"><h1>CHRIST PUBLIC PU COLLEGE</h1><p>PUC Admission Enquiry - Academic Year 2027-2028</p></header><table>' + rows + '</table>' + signatureImage + '<p class="footer">This enquiry was submitted to admissionchristpu@gmail.com. Keep this copy for your records.</p></main></body></html>';
+    const file = new Blob([documentHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "PUC-Admission-Enquiry-" + safeName + ".html";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function createEmailSubmission(subject) {
+    const submission = new FormData();
+    const coaching = [];
+
+    for (const [name, value] of new FormData(form).entries()) {
+      if (name.startsWith("_") || name === "signature") continue;
+      const controlName = name.replace(/\[\]$/, "");
+      const control = form.querySelector('[name="' + CSS.escape(name) + '"]')
+        || form.querySelector('[name="' + CSS.escape(controlName) + '"]');
+
+      if (controlName === "coaching") {
+        coaching.push(value);
+        continue;
+      }
+
+      let label;
+      if (control && control.type === "radio") {
+        label = control.closest("fieldset")?.querySelector("legend")?.innerText.trim() || controlName;
+      } else if (control && control.type === "checkbox") {
+        label = "Declaration accepted";
+      } else {
+        const fieldLabel = control && control.id
+          ? form.querySelector('label[for="' + CSS.escape(control.id) + '"]')?.innerText.trim()
+          : "";
+        const parentCard = control?.closest(".parent-card");
+        const parentTitle = parentCard?.querySelector("legend")?.innerText.trim();
+        label = (parentTitle ? parentTitle + " - " : "") + (fieldLabel || controlName);
+      }
+      submission.append(label, value);
+    }
+
+    if (coaching.length) submission.append("Integrated Coaching Programme", coaching.join(", "));
+    submission.append("Declaration", document.querySelector(".declaration-copy").innerText.replace(/^"|"$/g, ""));
+    submission.set("_subject", subject);
+    submission.set("_template", "table");
+    submission.set("_honey", "");
+    const replyTo = String(form.elements.namedItem("email").value).trim();
+    if (replyTo) submission.set("_replyto", replyTo);
+    return submission;
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    clearNotice();
+    if (!validateForm()) return;
+
+    submitButton.disabled = true;
+    submitButton.classList.add("is-loading");
+    submitButton.querySelector(".button-label").textContent = "Submitting...";
+
+    try {
+      const studentName = String(form.elements.namedItem("studentName").value).trim();
+      const submission = createEmailSubmission("New PUC Admission Enquiry – " + studentName);
+
+      if (hasSignature) {
+        const signatureBlob = await new Promise((resolve) => signatureCanvas.toBlob(resolve, "image/png"));
+        if (!signatureBlob) throw new Error("The signature could not be prepared. Please clear it and try again.");
+        submission.append("Parent / Guardian Signature", signatureBlob, "parent-guardian-signature.png");
+      }
+
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: submission,
+        headers: { Accept: "application/json" }
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The email service returned an unexpected response. Your information is still in the form; please try again.");
+      }
+      if (!response.ok || (result.success !== true && result.success !== "true")) {
+        throw new Error(result.message || "The email service could not accept your enquiry. Your information is still in the form; please try again.");
+      }
+
+      downloadEnquiryCopy();
+      form.reset();
+      document.getElementById("declarationDate").value = todayString;
+      updateSiblingFields();
+      updateCoachingOptions();
+      signatureContext.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+      signatureInput.value = "";
+      hasSignature = false;
+      updateProgress();
+      showNotice("Your enquiry was accepted by the email service, and a copy was downloaded. If this is the first submission, activate FormSubmit using the confirmation email sent to admissionchristpu@gmail.com.", "success");
+      notice.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (error) {
+      const message = error instanceof TypeError
+        ? "Unable to reach the email service. Your information is still in the form; check your connection and try again."
+        : error.message || "Your enquiry could not be submitted. Your information is still in the form; please try again.";
+      showNotice(message, "error");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.classList.remove("is-loading");
+      submitButton.querySelector(".button-label").textContent = "Submit Enquiry & Download Copy";
+    }
+  });
+
+  resizeSignatureCanvas();
+  updateProgress();
+})();
+  </script>
+</body>
+</html>
