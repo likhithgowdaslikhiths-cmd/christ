@@ -1,0 +1,13 @@
+{
+  "name": "christ-public-pu-admission-form",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test api/submit.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.7"
+  }
+}

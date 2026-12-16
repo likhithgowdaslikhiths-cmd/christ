@@ -60,8 +60,6 @@ button, label, input[type="radio"], input[type="checkbox"] { -webkit-tap-highlig
 .important-note { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; padding: 15px 16px; border: 1px solid #ecd89e; border-left: 4px solid var(--gold); border-radius: 9px; background: var(--gold-pale); color: #54482a; }
 .important-note p { margin: 0; font-size: 13px; }
 .important-note strong { color: #433617; }
-.delivery-note { margin: 0 0 20px; padding: 12px 14px; border: 1px solid #e8b3b8; border-radius: 8px; background: #fff1f2; color: #70212b; font-size: 12px; }
-.delivery-note a { color: #8e172b; font-weight: 700; }
 .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 .note-icon { display: grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: var(--gold); color: #fff; font-weight: 800; font-size: 13px; }
 .progress-block { margin-bottom: 23px; }
@@ -210,10 +208,6 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
         <p><strong>IMPORTANT NOTE:</strong> The Student Name, Father Name, and Mother Name, as well as the student's Date of Birth, must exactly match the details mentioned on the Aadhaar Card. Please ensure that all information is entered correctly in the registration form.</p>
       </aside>
 
-      <!-- <aside class="delivery-note" role="note">
-        Enquiries are sent to <a href="mailto:admissionchristpu@gmail.com">admissionchristpu@gmail.com</a> using FormSubmit. FormSubmit is a third-party service and may retain submissions for up to 30 days. The admissions mailbox must be activated with FormSubmit before first-time delivery.
-      </aside> -->
-
       <div class="progress-block" aria-label="Form completion">
         <div class="progress-label"><span>Form completion</span><span id="progressText">0%</span></div>
         <div class="progress-track" role="progressbar" aria-label="Form completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
@@ -222,8 +216,8 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
       </div>
 
       <div id="formNotice" class="notice" role="status" aria-live="polite" hidden></div>
-      <form id="admissionForm" action="https://formsubmit.co/ajax/admissionchristpu@gmail.com" method="post" enctype="multipart/form-data" novalidate>
-        <input type="hidden" name="_template" value="table">
+      <form id="admissionForm" action="/api/submit" method="post" novalidate>
+        <input type="hidden" name="formStartedAt" id="formStartedAt">
         <div class="honeypot" aria-hidden="true">
           <label for="emailWebsite">Leave this field empty</label>
           <input id="emailWebsite" name="_honey" tabindex="-1" autocomplete="off">
@@ -530,6 +524,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
 
   const today = new Date();
   const todayString = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  document.getElementById("formStartedAt").value = String(Date.now());
   document.getElementById("dob").max = todayString;
   document.getElementById("declarationDate").max = todayString;
   document.getElementById("declarationDate").value = todayString;
@@ -759,44 +754,13 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
     updateProgress();
   });
 
-  function createEmailSubmission(subject) {
-    const submission = new FormData();
-    const coaching = [];
-
-    for (const [name, value] of new FormData(form).entries()) {
-      if (name.startsWith("_") || name === "signature") continue;
-      const controlName = name.replace(/\[\]$/, "");
-      const control = form.querySelector('[name="' + CSS.escape(name) + '"]')
-        || form.querySelector('[name="' + CSS.escape(controlName) + '"]');
-
-      if (controlName === "coaching") {
-        coaching.push(value);
-        continue;
-      }
-
-      let label;
-      if (control && control.type === "radio") {
-        label = control.closest("fieldset")?.querySelector("legend")?.innerText.trim() || controlName;
-      } else if (control && control.type === "checkbox") {
-        label = "Declaration accepted";
-      } else {
-        const fieldLabel = control && control.id
-          ? form.querySelector('label[for="' + CSS.escape(control.id) + '"]')?.innerText.trim()
-          : "";
-        const parentCard = control?.closest(".parent-card");
-        const parentTitle = parentCard?.querySelector("legend")?.innerText.trim();
-        label = (parentTitle ? parentTitle + " - " : "") + (fieldLabel || controlName);
-      }
-      submission.append(label, value);
-    }
-
-    if (coaching.length) submission.append("Integrated Coaching Programme", coaching.join(", "));
-    submission.append("Declaration", document.querySelector(".declaration-copy").innerText.replace(/^"|"$/g, ""));
-    submission.set("_subject", subject);
-    submission.set("_template", "table");
-    submission.set("_honey", "");
-    const replyTo = String(form.elements.namedItem("email").value).trim();
-    if (replyTo) submission.set("_replyto", replyTo);
+  function createEmailSubmission() {
+    const formData = new FormData(form);
+    const submission = Object.fromEntries(formData.entries());
+    submission.coaching = formData.getAll("coaching[]");
+    submission.honeypot = submission._honey || "";
+    delete submission._honey;
+    submission.signature = hasSignature ? signatureCanvas.toDataURL("image/png") : "";
     return submission;
   }
 
@@ -810,47 +774,27 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
     submitButton.querySelector(".button-label").textContent = "Submitting...";
 
     try {
-      const studentName = String(form.elements.namedItem("studentName").value).trim();
-      const submission = createEmailSubmission("New PUC Admission Enquiry – " + studentName);
-
-      if (hasSignature) {
-        const signatureBlob = await new Promise((resolve) => signatureCanvas.toBlob(resolve, "image/png"));
-        if (!signatureBlob) throw new Error("The signature could not be prepared. Please clear it and try again.");
-        submission.append("Parent / Guardian Signature", signatureBlob, "parent-guardian-signature.png");
-      }
-
       const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 20000);
+      const timeout = window.setTimeout(() => controller.abort(), 30000);
       let response;
       try {
         response = await fetch(form.action, {
           method: "POST",
-          body: submission,
-          headers: { Accept: "application/json" },
+          body: JSON.stringify(createEmailSubmission()),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
           signal: controller.signal
         });
       } finally {
         window.clearTimeout(timeout);
       }
 
-      const responseText = await response.text();
-      let result;
-      try {
-        result = JSON.parse(responseText);
-      } catch {
-        if (/activate form|needs activation/i.test(responseText)) {
-          throw new Error("Please click the one-time FormSubmit activation link sent to admissionchristpu@gmail.com, then submit again.");
-        }
-        throw new Error("The email service returned an unexpected response. Your information is still in the form; please try again.");
-      }
-      if (!response.ok || (result.success !== true && result.success !== "true")) {
-        if (/activate form|needs activation/i.test(String(result.message || ""))) {
-          throw new Error("Please click the one-time FormSubmit activation link sent to admissionchristpu@gmail.com, then submit again.");
-        }
-        throw new Error(result.message || "The email service could not accept your enquiry. Your information is still in the form; please try again.");
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Your enquiry could not be delivered. Your information is still in the form; please try again.");
       }
 
       form.reset();
+      document.getElementById("formStartedAt").value = String(Date.now());
       document.getElementById("declarationDate").value = todayString;
       updateSiblingFields();
       updateCoachingOptions();
@@ -862,7 +806,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
       notice.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (error) {
       const message = error.name === "AbortError"
-        ? "Submission timed out. Your information is still in the form; please try again."
+        ? "The mail server did not respond in time. Your information is still in the form; please try again."
         : error instanceof TypeError
           ? "Unable to reach the email service. Your information is still in the form; check your connection and try again."
           : error.message || "Your enquiry could not be submitted. Your information is still in the form; please try again.";
