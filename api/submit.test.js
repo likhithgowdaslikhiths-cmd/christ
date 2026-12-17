@@ -11,6 +11,7 @@ const validSubmission = {
   gender: "Female",
   dob: "2008-05-01",
   email: "parent@example.com",
+  classSeeking: "1st PUC",
   stream: "Science – PCMC",
   coaching: ["JEE"],
   siblings: "No",
@@ -19,7 +20,7 @@ const validSubmission = {
   fatherName: "Test Father",
   fatherMobile: "9876543210",
   motherName: "Test Mother",
-  motherMobile: "",
+  motherMobile: "9876543211",
   guardianMobile: "",
   address: "1 Test Street",
   declaration: "accepted",
@@ -79,12 +80,19 @@ test("sends a validated enquiry to the fixed admissions address", async () => {
   assert.deepEqual(response.payload, { success: true });
   assert.equal(sentMessage.to, "admissionchristpu@gmail.com");
   assert.match(sentMessage.subject, /Test Student/);
+  assert.match(sentMessage.text, /Class to which admission is sought: 1st PUC/);
   assert.match(sentMessage.text, /Science – PCMC/);
 });
 
 test("rejects invalid mobile numbers and stream-incompatible coaching", () => {
   const invalidMobile = { ...validSubmission, fatherMobile: "1234567890" };
   assert.throws(() => handler.validateSubmission(invalidMobile), /valid 10-digit/);
+
+  const missingMotherMobile = { ...validSubmission, motherMobile: "" };
+  assert.throws(() => handler.validateSubmission(missingMotherMobile), /Mother's mobile number is required/);
+
+  const invalidClass = { ...validSubmission, classSeeking: "PUC" };
+  assert.throws(() => handler.validateSubmission(invalidClass), /Class is invalid/);
 
   const invalidCoaching = { ...validSubmission, stream: "Commerce – CEBA", coaching: ["JEE"] };
   assert.throws(() => handler.validateSubmission(invalidCoaching), /valid coaching options/);

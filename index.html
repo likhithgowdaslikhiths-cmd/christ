@@ -252,9 +252,14 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
               <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" aria-describedby="error-email">
               <span class="field-error" id="error-email"></span>
             </div>
-            <div class="field">
-              <label for="classSeeking">Class to which admission is sought</label>
-              <input id="classSeeking" name="classSeeking" value="PUC" readonly>
+            <div class="field" data-progress>
+              <label for="classSeeking">Class to which admission is sought <span class="required">*</span></label>
+              <select id="classSeeking" name="classSeeking" required aria-describedby="error-classSeeking">
+                <option value="">Select a class</option>
+                <option value="1st PUC">1st PUC</option>
+                <option value="2nd PUC">2nd PUC</option>
+              </select>
+              <span class="field-error" id="error-classSeeking"></span>
             </div>
 
             <fieldset class="field full" data-progress>
@@ -366,7 +371,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
                 <input id="fatherIncome" name="fatherIncome" maxlength="40" placeholder="e.g. 500000">
               </div>
             </fieldset>
-            <fieldset class="parent-card">
+            <fieldset class="parent-card" data-progress>
               <legend>Mother's Details</legend>
               <div class="field">
                 <label for="motherName">Name <span class="required">*</span></label>
@@ -382,8 +387,8 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
                 <input id="motherProfession" name="motherProfession" maxlength="160" placeholder="Profession / designation">
               </div>
               <div class="field">
-                <label for="motherMobile">Mobile Number</label>
-                <input id="motherMobile" name="motherMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit Indian mobile number" aria-describedby="error-motherMobile">
+                <label for="motherMobile">Mobile Number <span class="required">*</span></label>
+                <input id="motherMobile" name="motherMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit Indian mobile number" required aria-describedby="error-motherMobile">
                 <span class="field-error" id="error-motherMobile"></span>
               </div>
               <div class="field">
@@ -653,6 +658,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
     if (!selectedValue("gender")) add("gender", "Select a gender.");
     if (!validDate(value("dob"))) add("dob", "Enter a valid date of birth that is not in the future.");
     if (value("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email"))) add("email", "Enter a valid email address.");
+    if (!value("classSeeking")) add("classSeeking", "Select the class for which admission is sought.");
     if (!selectedValue("stream")) add("stream", "Select a preferred stream and course.");
     if (!selectedValue("siblings")) add("siblings", "Select Yes or No.");
     if (selectedValue("siblings") === "Yes") {
@@ -666,7 +672,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; flex: n
     });
     ["fatherMobile", "motherMobile", "guardianMobile"].forEach((name) => {
       const phone = value(name);
-      if (name === "fatherMobile" && !phone) add(name, "Enter a 10-digit Indian mobile number.");
+      if ((name === "fatherMobile" || name === "motherMobile") && !phone) add(name, "Enter a 10-digit Indian mobile number.");
       else if (phone && !/^[6-9]\d{9}$/.test(phone)) add(name, "Enter a valid 10-digit Indian mobile number starting with 6–9.");
     });
     if (!validDate(value("declarationDate"))) add("declarationDate", "Enter a valid declaration date that is not in the future.");

@@ -5,6 +5,7 @@ const DECLARATION =
   "I hereby declare that the details furnished above are true and correct to the best of my knowledge and match the student's Aadhaar Card records.";
 const MAX_BODY_BYTES = 1024 * 1024;
 const MAX_SIGNATURE_BYTES = 512 * 1024;
+const CLASSES = ["1st PUC", "2nd PUC"];
 const STREAMS = [
   "Science – PCMB",
   "Science – PCMC",
@@ -84,6 +85,7 @@ function validateSubmission(body, now = Date.now()) {
     throw new RequestError("Enter a valid email address.");
   }
 
+  const classSeeking = requireChoice(cleanText(body.classSeeking, "Class", 20, true), CLASSES, "Class");
   const stream = requireChoice(cleanText(body.stream, "Stream", 40, true), STREAMS, "Stream");
   const coaching = body.coaching === undefined ? [] : body.coaching;
   if (!Array.isArray(coaching) || coaching.length > 4 ||
@@ -100,7 +102,7 @@ function validateSubmission(body, now = Date.now()) {
   const fatherName = cleanText(body.fatherName, "Father's name", 120, true);
   const fatherMobile = phone(body.fatherMobile, "Father's mobile number", true);
   const motherName = cleanText(body.motherName, "Mother's name", 120, true);
-  const motherMobile = phone(body.motherMobile, "Mother's mobile number");
+  const motherMobile = phone(body.motherMobile, "Mother's mobile number", true);
   const guardianMobile = phone(body.guardianMobile, "Guardian's mobile number");
   const address = cleanText(body.address, "Residential address", 1000, true);
   const declarationDate = cleanText(body.declarationDate, "Declaration date", 10, true);
@@ -113,7 +115,7 @@ function validateSubmission(body, now = Date.now()) {
     "Gender": gender,
     "Date of Birth": dob,
     "Email ID": email,
-    "Class to which admission is sought": "PUC",
+    "Class to which admission is sought": classSeeking,
     "Preferred Stream & Course": stream,
     "Integrated Coaching Programme": coaching.length ? coaching.join(", ") : "None selected",
     "Siblings studying in this college?": siblings,
